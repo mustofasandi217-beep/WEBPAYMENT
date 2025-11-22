@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANDI STORE - Payment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            }
+            to {
+                box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.6);
+            }
+        }
+        
+        .logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 3px solid #00ffff;
+            box-shadow: 0 0 15px #00ffff;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-text {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.1rem;
+            border-left: 5px solid #ff00ff;
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { border-left-color: #ff00ff; }
+            50% { border-left-color: #00ffff; }
+            100% { border-left-color: #ff00ff; }
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px #00ffff;
+            border-bottom: 2px solid #ff00ff;
+            padding-bottom: 10px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .payment-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            width: 280px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #00ffff;
+        }
+        
+        .payment-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ff00ff;
+        }
+        
+        .payment-number {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+            word-break: break-all;
+        }
+        
+        .payment-note {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        
+        .qris-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .qris-image {
+            max-width: 250px;
+            border-radius: 10px;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 15px #00ffff;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .menu-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .menu-title {
+            font-size: 1.3rem;
+            color: #ff00ff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+        
+        .menu-items {
+            list-style-type: none;
+        }
+        
+        .menu-item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .price {
+            color: #00ffff;
+            float: right;
+            font-weight: bold;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(45deg, #0088cc, #00aced);
+        }
+        
+        .btn-channel {
+            background: linear-gradient(45deg, #ff00ff, #ff5500);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://files.catbox.moe/vcyl6y.jpg" alt="SANDI STORE Logo" class="logo">
+            <h1>SANDI STORE</h1>
+            <p class="subtitle">Layanan Digital Terpercaya</p>
+        </header>
+        
+        <div class="welcome-text">
+            <p>🎉 SELAMAT DATANG DI SANDI STORE! 🎉</p>
+            <p>Terima kasih telah berkunjung! Silakan pilih metode pembayaran yang tersedia.</p>
+            <p>Setelah melakukan pembayaran, harap konfirmasi melalui Telegram!</p>
+        </div>
+        
+        <section class="section">
+            <h2 class="section-title">METODE PEMBAYARAN</h2>
+            <div class="payment-methods">
+                <div class="payment-card">
+                    <div class="payment-icon">💳</div>
+                    <h3 class="payment-name">DANA</h3>
+                    <div class="payment-number">0881024028980</div>
+                    <div class="payment-note">N/A: belum prem</div>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-icon">📱</div>
+                    <h3 class="payment-name">GOPAY</h3>
+                    <div class="payment-number">0881011503069</div>
+                    <div class="payment-note">N/A: SANDI STORE</div>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-icon">🔲</div>
+                    <h3 class="payment-name">QRIS</h3>
+                    <div class="qris-container">
+                        <img src="https://files.catbox.moe/fqsum3.jpg" alt="QRIS Code" class="qris-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">LAYANAN MURID</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <h3 class="menu-title">𝑶𝑷𝑬𝑵 𝑴𝑼𝑹𝑰𝑫</h3>
+                    <ul class="menu-items">
+                        <li class="menu-item">𝑴𝑼𝑹𝑰𝑫 𝑺𝑼𝑵𝑻𝑰𝑲 𝑨𝑳𝑳 𝑺𝑶𝑺𝑴𝑬𝑫 <span class="price">10K</span></li>
+                        <li class="menu-item">𝑴𝑼𝑹𝑰𝑫 𝑩𝑨𝑵 𝑵𝑶 𝑾𝑨 <span class="price">20K</span></li>
+                        <li class="menu-item">𝑴𝑼𝑹𝑰𝑫 𝑼𝑵𝑩𝑨𝑵 𝑵𝑶 𝑾𝑨 <span class="price">15K</span></li>
+                        <li class="menu-item">𝑴𝑼𝑹𝑰𝑫 𝑬𝑫𝑰𝑻 𝑳𝑶𝑮𝑶/𝑳𝑰𝑺𝑻 <span class="price">10K</span></li>
+                        <li class="menu-item">𝑴𝑼𝑹𝑰𝑫 𝑪𝑹𝑬𝑨𝑻𝑬 𝑵𝑶𝑲𝑶𝑺 <span class="price">5K</span></li>
+                        <li class="menu-item">𝑴𝑼𝑹𝑰𝑫 𝑹𝑰𝑵𝑨𝑴𝑬 <span class="price">10K</span></li>
+                        <li class="menu-item">𝑴𝑼𝑹𝑰𝑫 𝑩𝑼𝑮 𝑵𝑶 𝑾𝑨 <span class="price">15K</span></li>
+                        <li class="menu-item">MURID RANSOWARE <span class="price">10K</span></li>
+                    </ul>
+                </div>
+                
+                <div class="menu-card">
+                    <h3 class="menu-title">𝑴𝑬𝑵𝒀𝑬𝑫𝑰𝑨𝑲𝑨𝑵 𝑲𝑬𝑩𝑼𝑻𝑼𝑯𝑨𝑵 𝑯𝑶𝑺𝑻𝑰𝑵𝑮</h3>
+                    <ul class="menu-items">
+                        <li class="menu-item">𝑹𝑬𝑺𝑺 𝑷𝑨𝑵𝑬𝑳 <span class="price">10K</span></li>
+                        <li class="menu-item">𝑩𝑨𝑯𝑨𝑵 𝑼𝑷 𝑫𝑨𝑩𝑰𝑺 <span class="price">10K</span></li>
+                        <li class="menu-item">𝑵𝑶𝑲𝑶𝑺 𝑰𝑵𝑫𝑶 <span class="price">5K</span></li>
+                        <li class="menu-item">𝑷𝑨𝑵𝑬𝑳 𝑼𝑵𝑳𝑰 <span class="price">5K</span></li>
+                        <li class="menu-item">𝑨𝑷𝑲 𝑷𝑬𝑮𝑨𝑵𝑫𝑨 𝑨𝑳𝑳 𝑨𝑷𝑲 <span class="price">-</span></li>
+                        <li class="menu-item">WEB PAYMENT <span class="price">4K</span></li>
+                    </ul>
+                </div>
+                
+                <div class="menu-card">
+                    <h3 class="menu-title">CPANEL X PROTECT</h3>
+                    <ul class="menu-items">
+                        <li class="menu-item">HARGA NO UP <span class="price">15K</span></li>
+                        <li class="menu-item">HARGA FULL UP <span class="price">25K</span></li>
+                        <li class="menu-item">HARGA RESELLER <span class="price">30K</span></li>
+                        <li class="menu-item">HARGA PARTNER <span class="price">35K</span></li>
+                        <li class="menu-item">HARGA OWNER <span class="price">40K</span></li>
+                        <li class="menu-item">HARGA CEO <span class="price">45K</span></li>
+                        <li class="menu-item">HARGA MODERATOR <span class="price">50K</span></li>
+                        <li class="menu-item">HARGA TK <span class="price">55K</span></li>
+                        <li class="menu-item">HARGA STAF <span class="price">60K</span></li>
+                    </ul>
+                </div>
+                
+                <div class="menu-card">
+                    <h3 class="menu-title">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨</h3>
+                    <ul class="menu-items">
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑩𝑨𝑵 𝑵𝑶 𝑾𝑨 𝑻𝑶 𝑷𝑬𝑹𝑴𝑨 <span class="price">15K</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑼𝑵𝑩𝑨𝑵 𝑵𝑶 𝑾𝑨 <span class="price">20K</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑺𝑼𝑵𝑻𝑰𝑲 𝑨𝑳𝑳 𝑺𝑶𝑺𝑴𝑬𝑫 <span class="price">Lihat Katalog</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑹𝑰𝑵𝑨𝑴𝑬 𝑨𝑷𝑲 𝑪𝑬𝑲 𝑩𝑨𝑵 <span class="price">7K</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑬𝑫𝑰𝑻 𝑳𝑶𝑮𝑶/𝑳𝑰𝑺𝑻 <span class="price">5K</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑩𝑼𝑮 𝑷𝑬𝑹 𝑵𝑶 <span class="price">3K</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑻𝑶𝑷 𝑼𝑷 𝑨𝑳𝑳 𝑮𝑨𝑴𝑬 <span class="price">-</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑹𝑬𝑲𝑩𝑬𝑹/𝑴𝑪/𝑴𝑴 <span class="price">-</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑷𝑬𝑴𝑩𝑼𝑨𝑻𝑨𝑵 𝑾𝑬𝑩 𝑷𝑨𝒀𝑴𝑬𝑵𝑻 <span class="price">15K</span></li>
+                        <li class="menu-item">𝑶𝑷𝑬𝑵 𝑱𝑨𝑺𝑨 𝑼𝑷 𝑶𝑹𝑲𝑼𝑻 <span class="price">50K</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">HUBUNGI KAMI</h2>
+            <div class="contact-buttons">
+                <a href="https://t.me/sandistore7" class="btn btn-telegram">💬 Chat Telegram</a>
+                <a href="https://t.me/alltestisandi" class="btn btn-channel">📢 Channel Telegram</a>
+            </div>
+        </section>
+        
+        <footer>
+            <p>&copy; 2025 SANDI STORE - All Rights Reserved</p>
+            <p>Terima kasih atas kepercayaan Anda!</p>
+        </footer>
+    </div>
+</body>
+</html>
